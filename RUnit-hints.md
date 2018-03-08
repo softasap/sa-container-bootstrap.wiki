@@ -365,31 +365,49 @@ A gpm run script
 ```
 
 A hotwayd run script
+====================
 (LFS)
+```
  #!/bin/sh
  exec 2>&1
  exec tcpsvd -l0 -u nobody 127.0.0.1 110 hotwayd
+```
+
 An oidentd run script
+=====================
 (Linux, oidentd version 2.0.6)
+```sh
  #!/bin/sh
  exec 2>&1
  exec oidentd -i -S -t 10 -u daemon -g daemon
+```
+
 This service needs a log service to be set up.
 (Debian)
 
+```sh
  #!/bin/sh
  exec /usr/local/sbin/oidentd --nosyslog -i -u ident -g ident -l 15 -m \
    -C /etc/oidentd/oidentd.conf 2>&1
+```
 This service needs a log service to be set up.
+
 An innd run script
+==================
 (Linux)
+
+```sh
  #!/bin/sh
  MEM="`head -1 ./env/MEM`"
  exec softlimit -m "${MEM}" \
    setuidgid news \
    /usr/sw/bin/news/inndstart -f -r
+```
+
 jabberd run scripts
+===================
 (RedHat 7)
+```sh
  #!/bin/sh
  exec 2>&1
  if [ -f /usr/local/jabber/jabber.pid ]; then
@@ -397,15 +415,23 @@ jabberd run scripts
  fi
  exec setuidgid jabberd \
    /usr/local/jabber/jabberd/jabberd -D -c /etc/jabber.xml
+```
+
 This service needs a log service to be set up.
+```sh
  #!/bin/sh
  exec 2>&1
  sleep 5 # so that jit starts after jabberd is up
  exec setuidgid jabberd \
    /usr/local/jabber/jit/jabberd/jabberd -c /etc/jit.xml
+```
+
 This service needs a log service to be set up.
+
 A junkbuster run script
+=======================
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  DAEMON=junkbuster
@@ -415,44 +441,68 @@ A kdm run script
  #!/bin/sh
  sv start /service/getty-* || exit 1
  exec kdm -nodaemon
+```
+
 A keepalived run script
+=======================
 (Linux)
+```sh
  #!/bin/sh
  exec 2>&1
  exec keepalived -n
+```
+
 A klogd run script
+==================
 (Debian woody)
+```sh
  #!/bin/sh
  exec klogd -n
+```
 A leafnode run script
+=====================
 (Linux)
+
+```sh
  #!/bin/sh
  exec 2>&1
  exec envuidgid news \
    tcpserver -v -x rules.cdb -c 10 -U 0 119 \
    leafnode
+```
+
 This service needs a log service to be set up.
 A run script for logging Linux kernel messages with multilog
 (Linux)
+```sh
  #!/bin/sh -e
  exec < /proc/kmsg \
  setuidgid loguser \
  multilog t n64 ./main
+```
+
 A mdadm run script
+==================
 (Debian sarge)
+```sh
  #!/bin/sh
  DEBIANCONFIG=/etc/default/mdadm
  MAIL_TO=root
  test -f $DEBIANCONFIG && . $DEBIANCONFIG
  exec mdadm --monitor --scan --mail $MAIL_TO
+```
+
 A minidentd run script
 (Linux)
+```sh
  #!/bin/sh
  exec 2>&1
  exec envuidgid nobody \
    tcpserver -vUR 0 113 \
    timeoutafter 60 \
    minidentd -v
+```
+
 This service needs a log service to be set up.
 A mpd run script
 (Debian sid, FreeBSD 5.3-REL)
