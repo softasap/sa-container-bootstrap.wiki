@@ -4,43 +4,54 @@ An atftpd run script
 ====================
 
 (Debian)
+```sh
  #!/bin/sh
  exec in.tftpd --daemon --no-fork --tftpd-timeout 30 \
    --retry-timeout 5 --no-tsize --no-blksize --no-multicast \
    --maxthread 1000 --verbose=7 /var/atfpd 2>&1
+```
 
-#An apache run script
+An apache run script
+====================
 
 (SunOS, Apache 1.*, patched to run under supervise)
+```sh
  #!/bin/sh
  exec 2>&1
  exec env -i \
  /pack/apache/1.3.27-1/sbin/httpd -F 2>&1
+```
 (Debian woody)
+```sh
  #!/bin/sh
  exec 1>&2
  exec apache-ssl -F
+```
 
 #An apache2 run script
 
 (SunOS)
+```sh
  #!/bin/sh
  exec 2>&1
  exec env -i /command/pgrphack \
  /pack/apache/2.0.43-1/sbin/httpd -DFOREGROUND 2>&1
+```
 (HP-UX/GNU, Linux)
+```sh
  #!/bin/sh
  TZ=MET-1METDST
  export TZ
  exec /usr/local/apache2/bin/httpd -DNO_DETACH
-
+```
 #An atd run script
 
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  exec atd -d
-
+```
 #A bind9 run script
 
 (Linux)
