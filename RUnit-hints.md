@@ -52,36 +52,51 @@ An apache run script
  exec 2>&1
  exec atd -d
 ```
-#A bind9 run script
+A bind9 run script
+==================
 
 (Linux)
+```sh
  #!/bin/sh
  MEM="`head -1 ./env/MEM`"
  CHROOT="`head -1 ./env/CHROOT`"
  exec softlimit -m "${MEM}" \
    named -u bind -t "${CHROOT}" -g 2>&1
+```
+
 (HP-UX/GNU, Linux)
+
+```sh
  #!/bin/sh
  exec named -f -t /var/spool/named/ -u named
+```
 
-#A boa run script
+A boa run script
+================
 
 (SunOS)
+```sh
  #!/bin/sh
  exec 2>&1
  ulimit -n 1024
  exec /pack/boa/current/boa -c /pack/boa/current -d 2>&1
+```
 
-#A cfengine run script
+A cfengine run script
+=====================
 
 (SunOS)
+```sh
  #!/bin/sh
  /pack/cfengine/sbin/cfagent --file /pack/cfengine/etc/cfagent.conf \
    -L -v -q exec sleep 3600
+```
 
-#A cfsd run script
+A cfsd run script
+=================
 
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  
@@ -103,30 +118,44 @@ An apache run script
  
  exec env \
     NODAEMON=1 CFS_MOUNT="$CFS_MOUNT" CFS_UMOUNT="$CFS_UMOUNT" $DAEMON
+```
 
-#A chrony run script
+A chrony run script
+===================
 
 (LFS)
+```sh
  #!/bin/sh
  exec 2>&1
  exec chronyd -d -r -s
+```
 This service needs a log service to be set up.
 
-#A clamd run script
+A clamd run script
+==================
 
 (RedHat 7)
+```sh
  #!/bin/sh
  exec 2>&1
  exec setuidgid clamav softlimit -a 40000000 clamd
+```
 This service needs a log service to be set up.
+
 A clamsmtpd run script
+======================
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  exec chpst -uclamav clamsmtpd -d 3
+```
 This service needs a log service to be set up.
+
 A courier-imap run script
+=========================
 (SunOS)
+```sh
  #!/bin/sh
  exec 2>&1
  PREFIX="/usr/lib/courier-imap"
@@ -136,11 +165,14 @@ A courier-imap run script
    $PREFIX/libexec/authlib/authshadow \
    $PREFIX/libexec/authlib/authvchkpw \
    $PREFIX/bin/imapd Maildir
+```
 See also this page.
 
-#A cron run script
+A cron run script
+=================
 
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  exec cron -f -l
@@ -162,9 +194,11 @@ A dhcpd run script
  #!/bin/sh
  exec 2>&1
  exec dhcpd-2.2.x -f -d -cf ./config eth0
+```
 This service needs a log service to be set up.
 (Solaris 8, uses additional dsvclockd service, would get fired off automatically, but then it's not supervised)
 
+```sh
  #!/bin/sh
  exec 2>&1
  exec envdir ./env /usr/lib/inet/dsvclockd -f
@@ -176,47 +210,76 @@ This service needs a log service to be set up.
  fi
  echo dsvclockd is not running - aborting
  exec /usr/bin/sleep 5
+```
+
 The in.dhcpd service needs a log service to be set up.
+
 A dictd run script
+==================
+
 (Debian sarge)
+```sh
  #!/bin/sh
  exec 2>&1
  exec dictd -d nodetach
+```
+
 A dropbear run script
+=====================
 (Linux)
+```sh
  #!/bin/sh
  exec 2>&1
  exec dropbear -F -E -p 22
+```
 This service needs a log service to be set up.
 (Linux, running under tcpsvd)
 
+```sh
  #!/bin/sh
  exec 2>&1
  exec tcpsvd -v -i./peers 0 22 dropbear -i -E
+```
+
 This service needs a log service to be set up.
 An exim run script
 (Linux, FreeBSD)
+```sh
  #!/bin/sh
  exec /usr/local/sbin/exim -bdf -q30m
+```
+
 expireproctitle run script examples
+===================================
 (Linux)
+```sh
  #!/bin/sh
  echo -n .
  exec sleep 300
+```
 A fam run script
+================
+
 (Slackware Linux 9.0)
+```
  #!/bin/sh
  exec 2>&1
  exec fam -L -f -v
+```
 This service needs a log service to be set up.
 (Debian sarge)
 
+```sh
  #!/bin/sh
  exec 2>&1
  sv start /service/portmap || exit 1
  exec famd -T 0 -f
+```
+
 A postfix master run script
+===========================
 (Debian etch)
+```sh
  #!/bin/sh
  exec 1>&2
  
@@ -229,14 +292,22 @@ A postfix master run script
    /etc/postfix/postfix-script check || exit 1
  
  exec /usr/lib/postfix/master
+```
+
 A fcron run script
+==================
 (LFS)
+```sh
  #!/bin/sh
  exec 2>&1
  exec fcron -f -y
+```
 This service needs a log service to be set up.
+
 A fetchmail run script
+======================
 (Linux)
+```sh
  #!/bin/sh
  INTERVAL=551
  exec 2>&1
@@ -246,30 +317,53 @@ A fetchmail run script
      -f ./fetchmail.conf \
      --nodetach \
      --daemon ${INTERVAL}
+```
+
 A gdm run script
+================
 (Debian woody)
+```sh
  #!/bin/sh
  exec gdm -nodaemon
+```
+
 A mingetty run script
+=====================
 (Debian)
+```sh
  #!/bin/sh
  exec mingetty tty5
+```
 The runit package does not care about utmp records for getties. You should choose a getty that handles its own utmp and wtmp records. Debian's mingetty creates its own utmp record.
+
 An agetty run script
+====================
 (Slackware Linux 9.0)
+```sh
  #!/bin/sh
  exec agetty 38400 tty1 linux
+```
+
 A fgetty run script
+===================
 (Linux)
+```sh
  #!/bin/sh
  exec chpst -P fgetty tty4
+```
+
 The runsv program does not automatically create a new session and separate process group for run scripts, which can cause some getties to fail due to limited permissions. The chpst program can be used to alter the process state for those getties.
+
 A gpm run script
+================
 (LFS)
+```sh
  #!/bin/sh
  exec 2>&1
  . /etc/sysconfig/mouse
  exec gpm -D -m $MDEVICE -t $PROTOCOL
+```
+
 A hotwayd run script
 (LFS)
  #!/bin/sh
